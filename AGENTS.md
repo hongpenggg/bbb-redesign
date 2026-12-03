@@ -178,7 +178,8 @@ rounded-sketch        → 255px 15px 225px 15px/15px 225px 15px 255px
 
 ### External Forms
 
-- Student applications embed the Tally form: `https://tally.so/r/rjLWOv`
+- Student applications embed the Tally form: `https://tally.so/r/pbQgXP` (Term 3; was `rjLWOv`)
+- Tutor applications link to: `https://tally.so/r/rjl8lv`
 - Embed as an `<iframe>` with appropriate `width`, `height`, and `title` attributes.
 
 ### Links & Routing
@@ -195,6 +196,10 @@ rounded-sketch        → 255px 15px 225px 15px/15px 225px 15px 255px
 - When adding large or repeated datasets, create a new `.ts` file in `src/data/` rather than
   inlining arrays directly inside page components.
 - Do **not** create a backend or API layer — this is a fully static site.
+- **Current term:** `src/data/currentTerm.ts` is the single source of truth for the current term
+  (name, start date, course, registration status `open` / `full` / `closed`, Tally form IDs) and the
+  next term. It drives the announcement bar, the Apply page and the Impact page timeline.
+  Update it — not the individual pages — when a term opens, fills up or a new one is announced.
 - Real content is documented in `REDESIGN_CONTEXT.md` (impact stats, team roster,
   testimonials, learning tracks, partner list, social links).
 
@@ -236,10 +241,14 @@ rounded-sketch        → 255px 15px 225px 15px/15px 225px 15px 255px
 | Tutor           | `/tutor`     | `TutorPage.tsx`          | ✅ Built        |
 | Press           | `/press`     | `PressPage.tsx`          | ✅ Built        |
 | 404             | `*`          | `NotFoundPage.tsx`       | ✅ Built        |
-| Privacy/Legal   | `/privacy` etc. | _not yet created_     | 🔲 Pending     |
+| Privacy         | `/privacy`   | `PrivacyPage.tsx`        | ✅ Built        |
+| Terms           | `/terms`     | `TermsPage.tsx`          | ✅ Built        |
+| Consent         | `/consent`   | `ConsentPage.tsx`        | ✅ Built        |
+| Child Policy    | `/child-policy` | `ChildPolicyPage.tsx` | ✅ Built        |
+| Conduct         | `/conduct`   | `ConductPage.tsx`        | ✅ Built        |
 
-Legal pages (Privacy, Terms, Conduct, Consent, Child Policy) are noted in `REDESIGN_CONTEXT.md`
-but have not yet been scaffolded. When creating them, follow the same page pattern.
+Legal pages (Privacy, Terms, Conduct, Consent, Child Policy) were ported word for word from the prod
+site and are linked only from the footer's bottom bar. Do not edit their wording without sign-off.
 
 ---
 

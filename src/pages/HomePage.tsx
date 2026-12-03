@@ -1,10 +1,8 @@
 import { Link } from 'react-router-dom';
+import { impactStats, impactCohort, impactSampleSize } from '../data/impactStats';
+import { CountUp } from '../components/CountUp';
 import {
   ArrowRight,
-  Users,
-  GraduationCap,
-  Heart,
-  Star,
   Quote,
   Sparkles,
   BookOpen,
@@ -12,12 +10,6 @@ import {
   Hash,
 } from 'lucide-react';
 
-const stats = [
-  { number: '80%', label: 'First-time coders', icon: Users },
-  { number: '100%', label: 'Increased confidence', icon: Heart },
-  { number: '87%', label: 'Want to continue', icon: Star },
-  { number: '93%', label: 'More likely to pursue coding', icon: GraduationCap },
-];
 
 const testimonials = [
   {
@@ -93,6 +85,7 @@ export function HomePage() {
           <h1 className="font-display text-[28px] sm:text-[36px] md:text-[44px] lg:text-[48px] leading-tight text-ink-black">
             Opening the doors of coding education for{' '}
             <span className="drawn-underline text-primary">every youth</span>.
+            <span className="block mt-2 text-primary">#BitbyBit</span>
           </h1>
           <p className="text-on-surface-variant text-[16px] md:text-[18px] leading-relaxed">
             Free, structured, multi-year coding pathways for youths aged 13–22. We believe learning to code is a right, not a privilege.
@@ -151,12 +144,12 @@ export function HomePage() {
         <div className="max-w-container mx-auto px-4 sm:px-6">
           <div className="text-center mb-8 md:mb-12">
             <h2 className="font-display text-[24px] md:text-headline-lg text-ink-black">
-              April-June 2026 Cohort Impact
+              {impactCohort} Cohort Impact
             </h2>
-            <p className="text-on-surface-variant text-[13px] md:text-[14px] mt-2">n=15 students surveyed</p>
+            <p className="text-on-surface-variant text-[13px] md:text-[14px] mt-2">n={impactSampleSize} students surveyed</p>
           </div>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
-            {stats.map((stat, i) => (
+            {impactStats.map((stat, i) => (
               <div
                 key={i}
                 className={`bg-surface p-4 md:p-6 wiggly-border hard-shadow text-center hover-wiggle transform ${
@@ -164,7 +157,7 @@ export function HomePage() {
                 }`}
               >
                 <stat.icon className="w-7 h-7 md:w-8 md:h-8 text-primary mx-auto mb-2 md:mb-3" />
-                <div className="font-display text-[28px] sm:text-[32px] md:text-[36px] font-bold text-ink-black mb-1">{stat.number}</div>
+                <CountUp value={stat.value} suffix={stat.suffix} className="block font-display text-[28px] sm:text-[32px] md:text-[36px] font-bold text-ink-black mb-1" />
                 <div className="text-on-surface-variant text-[12px] md:text-[13px] font-label">{stat.label}</div>
               </div>
             ))}
@@ -229,6 +222,15 @@ export function HomePage() {
                 <p className="text-on-surface-variant text-[12px] md:text-[13px] font-label font-bold">— {t.author}</p>
               </div>
             ))}
+          </div>
+          <div className="text-center mt-10 md:mt-12">
+            <Link
+              to="/impact#stories"
+              className="inline-flex items-center gap-2 bg-primary text-on-primary font-label font-bold text-[13px] md:text-[14px] px-6 py-3 wiggly-border hard-shadow hover-wiggle"
+            >
+              Read stories from our students &amp; partners
+              <ArrowRight className="w-4 h-4" />
+            </Link>
           </div>
         </div>
       </section>
