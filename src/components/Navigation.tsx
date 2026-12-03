@@ -5,6 +5,8 @@ import { Code2, Menu, X } from 'lucide-react';
 const navLinks = [
   { path: '/', label: 'Home' },
   { path: '/about', label: 'About' },
+  { path: '/team', label: 'Team' },
+  { path: '/impact', label: 'Impact' },
   { path: '/pathways', label: 'Pathways' },
   { path: '/gallery', label: 'Gallery' },
   { path: '/blog', label: 'Blog' },
@@ -35,14 +37,14 @@ export function Navigation() {
     >
       <div className="flex justify-between items-center px-4 sm:px-6 py-4 max-w-container mx-auto">
         {/* Logo */}
-        <Link to="/" className="flex items-center gap-2 font-display text-[18px] sm:text-headline-md font-bold text-ink-black hover-wiggle">
+        <Link to="/" className="flex items-center gap-2 shrink-0 whitespace-nowrap font-display text-[18px] sm:text-headline-md font-bold text-ink-black hover-wiggle">
           <Code2 className="w-6 h-6 text-primary" />
-          <span className="hidden sm:inline">Bit by Bit Coding</span>
-          <span className="sm:hidden">BbB Coding</span>
+          <span className="hidden sm:inline lg:hidden xl:inline">Bit by Bit Coding</span>
+          <span className="sm:hidden lg:inline xl:hidden">BbB Coding</span>
         </Link>
 
         {/* Desktop Nav */}
-        <div className="hidden md:flex items-center gap-8 font-label text-[14px] font-bold">
+        <div className="hidden lg:flex items-center gap-5 xl:gap-8 mx-6 whitespace-nowrap font-label text-[14px] font-bold">
           {navLinks.map((link) => (
             <Link
               key={link.path}
@@ -62,14 +64,14 @@ export function Navigation() {
         <div className="flex items-center gap-3 md:gap-4">
           <Link
             to="/apply"
-            className="bg-primary-container text-ink-black font-label font-bold text-[13px] md:text-[14px] px-4 md:px-6 py-2 wiggly-border hard-shadow hover-wiggle hidden sm:block"
+            className="bg-primary-container text-ink-black font-label font-bold text-[13px] md:text-[14px] px-4 md:px-6 py-2 whitespace-nowrap wiggly-border hard-shadow hover-wiggle hidden sm:block"
           >
             Apply Now
           </Link>
 
           {/* Mobile menu button */}
           <button
-            className="md:hidden text-ink-black hover:text-primary transition-colors p-1"
+            className="lg:hidden text-ink-black hover:text-primary transition-colors p-1"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Toggle menu"
             aria-expanded={mobileOpen}
@@ -81,7 +83,7 @@ export function Navigation() {
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div className="md:hidden bg-surface border-t-2 border-ink-black absolute left-0 right-0 shadow-hard-sm">
+        <div className="lg:hidden bg-surface border-t-2 border-ink-black absolute left-0 right-0 shadow-hard-sm">
           <div className="flex flex-col px-4 sm:px-6 py-4 gap-1">
             {navLinks.map((link) => (
               <Link

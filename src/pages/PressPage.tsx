@@ -7,7 +7,7 @@ const keyFacts = [
   { label: 'Students Reached', value: '1,240+' },
   { label: 'Volunteer Tutors', value: '15+' },
   { label: 'Cost to Students', value: 'Free, forever' },
-  { label: 'Age Range', value: '13–18 years old' },
+  { label: 'Age Range', value: '13–22 years old' },
 ];
 
 const assets = [
@@ -61,7 +61,7 @@ export function PressPage() {
                 <strong className="text-ink-black">Bit by Bit Coding</strong> is a
                 student-led, volunteer-run non-profit organization based in Singapore
                 that provides free, structured, multi-year coding education to youth
-                aged 13–18.
+                aged 13–22.
               </p>
               <p className="text-on-surface-variant text-[14px] md:text-[16px] leading-relaxed mb-4">
                 Founded in January 2026 by a group of passionate computing students,

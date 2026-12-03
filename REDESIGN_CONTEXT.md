@@ -25,7 +25,7 @@ I need ALL these pages created as React components:
 1. **Home** (`/`) - Hero, mission, impact stats, testimonials, pathways preview, partners wall, CTA
 2. **About** (`/about`) - Philosophy, why we teach, narrative, CTA
 3. **Pathways** (`/pathways`) - Learning tracks (Python, AI/ML, C++, #GirlsWhoCode), placement process
-4. **Apply** (`/apply`) - Application form (embed Tally form: https://tally.so/r/rjLWOv)
+4. **Apply** (`/apply`) - Application form (embed Tally form: https://tally.so/r/pbQgXP)
 5. **Team** (`/team`) - Team members grid with photos and quotes
 6. **Impact** (`/impact`) - Stats, milestones, impact data, bento grid
 7. **Blog** (`/blog`) - Blog posts grid with categories
@@ -41,18 +41,17 @@ I need ALL these pages created as React components:
 ### Home Page
 - Title: "Bit by Bit Coding - Opening the doors to coding education for every youth"
 - Mission: "Opening the Doors of Coding Education for Every Youth"
-- Free, structured, multi-year coding pathways for youths aged 10-18
+- Free, structured, multi-year coding pathways for youths aged 13-22
 - Key principles: Free Forever, 100% Volunteer Run, Based in SG
-- Current announcement: Second 12-week Python course sign-ups open
-- Register: https://tally.so/r/rjLWOv
+- Current announcement: generated from `src/data/currentTerm.ts`. Term 3 (12-week Python Beginner to Intermediate) started November 21st and is full; Term 4 is expected April 2027.
+- Register: https://tally.so/r/pbQgXP
 
-### Impact Stats (March 2026 Cohort, n=20)
-- 75% First-time coders
+### Impact Stats (April–June 2026 Cohort, n=15)
+Source of truth: `src/data/impactStats.ts` (shared by the homepage and Impact page).
+- 80% First-time coders
 - 100% Increased coding confidence
-- 85% Want to continue with BbB
-- 100% More likely to pursue coding pathways
-- 90% Rated lessons clear or very clear
-- 95% Found micro-challenge pedagogy valuable
+- 87% Want to continue with BbB
+- 93% More likely to pursue coding pathways
 
 ### Testimonials
 - "I feel more confident and less intimidated by coding."
@@ -76,6 +75,10 @@ I need ALL these pages created as React components:
 13. Joel Lim - Python; Ex-Cybersecurity @ NYP; Python, Security
 14. Renae Gan - C and C#; Engineering @ NP; C#, SQL
 15. Boon How Low - Python; AI For Science @ NTU; AI, ML
+16. Katherine Dam - Python; Computing @ VJC; Python, C++
+17. Ju Nin Chong - Python; Computing @ VJC; Python, Robotics
+18. Jace Han - Python; Data Scientist @ NHG; AI, ML
+19. Jerry Wang - Python; Computing @ VJC; C++, Algorithms
 
 ### Learning Tracks
 1. **Python Core** (Phase 1) - ACCEPTING
@@ -87,7 +90,7 @@ I need ALL these pages created as React components:
 4. **#GirlsWhoCode** - SOON (All Ages, All Levels)
 
 ### Partners
-BAGUS Together, SGPO, *SCAPE, Educado SDC, Victoria Junior College, Stick 'Em, CSM Academy International, Soristic, WeWork, Dibs, Club Rainbow, SG Social Support, The Changemakers Guild, NVPC, Temasek Foundation, Tote Board, MCCY, MSF
+BAGUS Together, SGPO, *SCAPE, Educado SDC, Victoria Junior College, Stick 'Em, CSM Academy International, Soristic, WeWork, Dibs, Club Rainbow, SG Social Support, The Changemakers Guild, Ismaili CIVIC, Hub with a Heart @ Serangoon, Buona Vista Zone D RN, NVPC, Temasek Foundation, Tote Board, MCCY, MSF, People's Association
 
 ### Gallery Images (from GitHub)
 All from: https://raw.githubusercontent.com/bitbybitcoding/web/main/.github/assets/

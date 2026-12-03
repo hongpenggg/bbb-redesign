@@ -13,7 +13,7 @@ const pythonSubBranches = [
     title: 'Python: Beginner \u2192 Intermediate',
     description: "Students who clear the 4-week taster are invited to master the core concepts of Python in the next 12 weeks. Build your first command-line applications, learn modularity, and understand algorithmic thinking.",
     duration: '12 weeks',
-    status: 'coming-soon',
+    status: 'active',
     skills: ['Functions', 'File I/O', 'CSV Module', 'Binary & Hexadecimal', 'Algorithms'],
   },
   {
@@ -234,7 +234,7 @@ export function PathwaysPage() {
                 <div>
                   <h4 className="text-[20px] md:text-[24px] font-display font-bold text-ink-black">Free</h4>
                   <p className="text-[12px] md:text-[13px] text-on-surface-variant mt-1 leading-snug">
-                    Our curriculum is completely free for all youths aged 13–18 who are passionate about learning to code.
+                    Our curriculum is completely free for all youths aged 13–22 who are passionate about learning to code.
                   </p>
                 </div>
               </div>

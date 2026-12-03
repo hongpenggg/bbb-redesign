@@ -20,6 +20,11 @@ const ContactPage = lazy(() => import('./pages/ContactPage').then(m => ({ defaul
 const PartnersPage = lazy(() => import('./pages/PartnersPage').then(m => ({ default: m.PartnersPage })));
 const TutorPage = lazy(() => import('./pages/TutorPage').then(m => ({ default: m.TutorPage })));
 const PressPage = lazy(() => import('./pages/PressPage').then(m => ({ default: m.PressPage })));
+const PrivacyPage = lazy(() => import('./pages/PrivacyPage').then(m => ({ default: m.PrivacyPage })));
+const TermsPage = lazy(() => import('./pages/TermsPage').then(m => ({ default: m.TermsPage })));
+const ConsentPage = lazy(() => import('./pages/ConsentPage').then(m => ({ default: m.ConsentPage })));
+const ChildPolicyPage = lazy(() => import('./pages/ChildPolicyPage').then(m => ({ default: m.ChildPolicyPage })));
+const ConductPage = lazy(() => import('./pages/ConductPage').then(m => ({ default: m.ConductPage })));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage').then(m => ({ default: m.NotFoundPage })));
 
 function PageLoader() {
@@ -57,6 +62,11 @@ export default function App() {
               <Route path="/partners" element={<PartnersPage />} />
               <Route path="/tutor" element={<TutorPage />} />
               <Route path="/press" element={<PressPage />} />
+              <Route path="/privacy" element={<PrivacyPage />} />
+              <Route path="/terms" element={<TermsPage />} />
+              <Route path="/consent" element={<ConsentPage />} />
+              <Route path="/child-policy" element={<ChildPolicyPage />} />
+              <Route path="/conduct" element={<ConductPage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </Suspense>

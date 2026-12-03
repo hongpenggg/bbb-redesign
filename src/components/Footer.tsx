@@ -30,6 +30,15 @@ const footerLinks = [
   },
 ];
 
+// Legal pages: linked quietly in the footer's bottom bar only.
+const legalLinks = [
+  { label: 'Privacy', path: '/privacy' },
+  { label: 'Terms', path: '/terms' },
+  { label: 'Consent', path: '/consent' },
+  { label: 'Child Protection', path: '/child-policy' },
+  { label: 'Code of Conduct', path: '/conduct' },
+];
+
 export function Footer() {
   return (
     <footer className="bg-surface-container border-t-2 border-ink-black mt-auto">
@@ -105,6 +114,17 @@ export function Footer() {
           <p className="text-on-surface-variant text-[11px] md:text-[12px] text-center sm:text-left">
             &copy; {new Date().getFullYear()} Bit by Bit Coding. Built bit by bit.
           </p>
+          <nav aria-label="Legal" className="flex flex-wrap justify-center gap-x-3 gap-y-1">
+            {legalLinks.map((link) => (
+              <Link
+                key={link.path}
+                to={link.path}
+                className="text-on-surface-variant/80 text-[11px] md:text-[12px] hover:text-primary transition-colors"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
           <p className="text-on-surface-variant text-[11px] md:text-[12px] text-center sm:text-right">
             A student-led non-profit &middot; Based in Singapore
           </p>

@@ -11,7 +11,7 @@ const sections = [
     questions: [
       {
         q: 'What is Bit by Bit Coding?',
-        a: "Bit by Bit Coding is a free, multi-year coding education programme for Singaporean youth aged 13\u201318. We provide rigorous, structured coding pathways that go beyond what's typically offered \u2014 from Python fundamentals into real industry tools like Flask and SQL, and eventually into C, Java, and robotics.",
+        a: "Bit by Bit Coding is a free, multi-year coding education programme for Singaporean youth aged 13\u201322. We provide rigorous, structured coding pathways that go beyond what's typically offered \u2014 from Python fundamentals into real industry tools like Flask and SQL, and eventually into C, Java, and robotics.",
       },
       {
         q: 'Why is it free?',
@@ -47,7 +47,7 @@ const sections = [
     questions: [
       {
         q: 'Who can join?',
-        a: 'Any youth aged 13\u201318 residing in Singapore who is passionate about coding, self-directed, and wants to go further than what school covers. No prior experience is required for our introductory Python term \u2014 just curiosity and commitment.',
+        a: 'Any youth aged 13\u201322 residing in Singapore who is passionate about coding, self-directed, and wants to go further than what school covers. No prior experience is required for our introductory Python term \u2014 just curiosity and commitment.',
       },
       {
         q: 'Is it really completely free?',
@@ -55,7 +55,7 @@ const sections = [
       },
       {
         q: 'My child is in primary school. Can they join?',
-        a: "Not yet \u2014 our current programmes are designed for secondary and JC students (ages 13\u201318). We're working on expanding to younger students in a future term.",
+        a: "Not yet \u2014 our current programmes are open to youths aged 13\u201322, from secondary school through JC, polytechnic, ITE and university. We're working on expanding to younger students in a future term.",
       },
       {
         q: 'How do I sign up?',

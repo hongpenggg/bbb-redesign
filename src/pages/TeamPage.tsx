@@ -1,25 +1,71 @@
 import { Link } from 'react-router-dom';
-import { Code2 } from 'lucide-react';
+import { leadership, tutors, type TeamMember } from '../data/team';
+import { cn } from '../lib/utils';
 
-const assetBase = '/assets';
+const tilts = ['md:-rotate-1', 'md:rotate-1', 'md:rotate-0', 'md:rotate-[1.5deg]', 'md:-rotate-[1.5deg]'];
 
-const teamMembers = [
-  { name: 'Hongpeng Wei', role: 'President & Co-Founder', background: 'Ex-Computing @ VJC', skills: 'Python, AI', image: '' },
-  { name: 'Brian Lim', role: 'VP, COO & Co-Founder', background: 'Ex-Computing @ VJC', skills: 'Python, ML', image: `${assetBase}/brian_profile.webp` },
-  { name: 'Pratik Ghosh', role: 'Head of Curriculum', background: 'Ex-CS @ SP', skills: 'Python, AI', image: `${assetBase}/pratik_profile.webp` },
-  { name: 'Yixiang Fan', role: 'Head of Python', background: 'Ex-Computing @ HCI', skills: 'Python, SQL', image: `${assetBase}/yixiang_profile.webp` },
-  { name: 'Papangkorn Wangchochedkun', role: 'Head of Curriculum and AI/ML', background: 'CS @ NUS', skills: 'Python, AI', image: `${assetBase}/pann_profile.webp` },
-  { name: 'Raghav Sriram', role: 'Python, Robotics & Quantum Computing', background: 'Ex-Computing @ VJC', skills: 'C++, Cybersecurity', image: `${assetBase}/raghav_profile.webp` },
-  { name: 'Apicha Maneerat', role: 'Python', background: 'Maths & CS @ NUS', skills: 'Python, Algorithms', image: `${assetBase}/suki_profile.webp` },
-  { name: 'Neil Bhandari', role: 'Python', background: 'Ex-Computing @ VJC', skills: 'Python, ML', image: `${assetBase}/neil_profile.webp` },
-  { name: 'Ashton Too', role: 'Python', background: 'Ex-Computing @ VJC', skills: 'Python, C#', image: `${assetBase}/ashton_profile.webp` },
-  { name: 'Nicholas Yeo', role: 'Python', background: 'Ex-Computing @ VJC', skills: 'Python, AI', image: `${assetBase}/nicholas_profile.webp` },
-  { name: 'Kevin Chua', role: 'Python', background: 'Ex-Computing @ VJC', skills: 'Python, SQL', image: `${assetBase}/kevin_profile.webp` },
-  { name: 'Chee Heng Seow', role: 'Python', background: 'Ex-Computing @ HCI', skills: 'Python, AI', image: `${assetBase}/cheeheng_profile.webp` },
-  { name: 'Joel Lim', role: 'Python', background: 'Ex-Cybersecurity @ NYP', skills: 'Python, Security', image: `${assetBase}/joel_profile.webp` },
-  { name: 'Renae Gan', role: 'C and C#', background: 'Engineering @ NP', skills: 'C#, SQL', image: `${assetBase}/renae_profile.webp` },
-  { name: 'Boon How Low', role: 'Python', background: 'AI For Science @ NTU', skills: 'AI, ML', image: `${assetBase}/boonhow_profile.webp` },
-];
+function MemberCard({ member, index, featured = false }: { member: TeamMember; index: number; featured?: boolean }) {
+  return (
+    <article
+      className={cn(
+        'relative bg-surface-container-lowest p-3 md:p-4 pb-4 md:pb-5 wiggly-border hard-shadow hover-wiggle flex flex-col h-full',
+        tilts[index % tilts.length],
+      )}
+    >
+      {/* Tape */}
+      <span
+        aria-hidden="true"
+        className={cn(
+          'absolute -top-3 left-1/2 -translate-x-1/2 w-16 md:w-20 h-5 md:h-6 bg-bit-green/80 border border-ink-black z-10',
+          index % 2 === 0 ? '-rotate-3' : 'rotate-3',
+        )}
+      />
+
+      <div className="aspect-[4/5] overflow-hidden border-2 border-ink-black bg-primary-fixed">
+        <img
+          src={member.image}
+          alt={member.name}
+          loading="lazy"
+          className={cn('w-full h-full object-cover', member.focus)}
+        />
+      </div>
+
+      <div className="flex flex-col items-center text-center pt-3 md:pt-4 gap-1 grow">
+        <h3
+          className={cn(
+            'font-display font-bold text-ink-black leading-tight',
+            featured ? 'text-[20px] md:text-[22px]' : 'text-[16px] md:text-[18px]',
+          )}
+        >
+          {member.name}
+        </h3>
+        <p className={cn('text-primary font-label font-bold', featured ? 'text-[13px] md:text-[14px]' : 'text-[12px] md:text-[13px]')}>
+          {member.role}
+        </p>
+        <p className="text-on-surface-variant font-label text-[11px] md:text-[12px]">{member.background}</p>
+        <div className="flex flex-wrap gap-1 mt-auto pt-2 justify-center">
+          {member.skills.map((skill) => (
+            <span
+              key={skill}
+              className="bg-surface-container-high text-on-surface-variant text-[10px] md:text-[11px] font-label font-bold px-2 py-0.5 wiggly-border-thin"
+            >
+              {skill}
+            </span>
+          ))}
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function SectionHeading({ title, subtitle }: { title: string; subtitle: string }) {
+  return (
+    <div className="flex flex-col items-center text-center gap-2 mb-10 md:mb-12">
+      <h2 className="font-display text-[24px] md:text-[32px] text-ink-black">{title}</h2>
+      <p className="text-on-surface-variant font-label text-[14px] md:text-[15px] max-w-xl">{subtitle}</p>
+    </div>
+  );
+}
 
 export function TeamPage() {
   return (
@@ -35,36 +81,27 @@ export function TeamPage() {
         </p>
       </section>
 
-      {/* Team Grid */}
-      <section className="py-10 md:py-12 px-4 sm:px-6">
+      {/* Leadership */}
+      <section className="py-8 md:py-10 px-4 sm:px-6">
         <div className="max-w-container mx-auto">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
-            {teamMembers.map((member, i) => (
-              <div
-                key={i}
-                className={`bg-surface p-5 md:p-6 wiggly-border hard-shadow hover-wiggle flex flex-col items-center text-center transform ${
-                  i % 3 === 0 ? 'md:-rotate-1' : i % 3 === 2 ? 'md:rotate-1' : ''
-                }`}
-              >
-                {/* Avatar placeholder */}
-                <div className="w-16 h-16 md:w-20 md:h-20 bg-primary-fixed wiggly-border-thin flex items-center justify-center mb-4 overflow-hidden shrink-0">
-                  {member.image ? (
-                    <img src={member.image} alt={member.name} className="w-full h-full object-cover" />
-                  ) : (
-                    <Code2 className="w-7 h-7 md:w-8 md:h-8 text-primary" />
-                  )}
-                </div>
-                <h3 className="font-display text-[16px] md:text-[18px] font-bold text-ink-black mb-1">{member.name}</h3>
-                <p className="text-primary text-[12px] md:text-[13px] font-label font-bold mb-2">{member.role}</p>
-                <p className="text-on-surface-variant text-[11px] md:text-[12px] font-label mb-1">{member.background}</p>
-                <div className="flex flex-wrap gap-1 mt-2 justify-center">
-                  {member.skills.split(', ').map((skill, si) => (
-                    <span key={si} className="bg-surface-container-high text-on-surface-variant text-[10px] md:text-[11px] font-label font-bold px-2 py-0.5 wiggly-border-thin">
-                      {skill}
-                    </span>
-                  ))}
-                </div>
+          <SectionHeading title="Leadership" subtitle="The people steering our curriculum, classes and community." />
+          <div className="flex flex-wrap justify-center gap-x-6 gap-y-10 md:gap-x-8 md:gap-y-12">
+            {leadership.map((member, i) => (
+              <div key={member.name} className="w-full max-w-[340px] sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-22px)]">
+                <MemberCard member={member} index={i} featured />
               </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Tutors */}
+      <section className="py-12 md:py-16 px-4 sm:px-6">
+        <div className="max-w-container mx-auto">
+          <SectionHeading title="Tutors" subtitle="Our volunteer tutors teach weekly classes and mentor students one-on-one." />
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-8 sm:gap-x-6 md:gap-y-10">
+            {tutors.map((member, i) => (
+              <MemberCard key={member.name} member={member} index={i} />
             ))}
           </div>
         </div>

@@ -81,7 +81,7 @@ export function TutorPage() {
           just enthusiasm and a willingness to make a difference.
         </p>
         <a
-          href="https://tally.so/r/rjLWOv"
+          href="https://tally.so/r/rjl8lv"
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-2 bg-primary text-on-primary font-label font-bold text-[13px] md:text-[14px] px-6 md:px-8 py-3 md:py-4 wiggly-border hard-shadow hover-wiggle mt-2 md:mt-4"
@@ -219,7 +219,7 @@ export function TutorPage() {
               </p>
               <div className="flex flex-wrap justify-center gap-3 md:gap-4">
                 <a
-                  href="https://tally.so/r/rjLWOv"
+                  href="https://tally.so/r/rjl8lv"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 bg-primary text-on-primary font-label font-bold text-[13px] md:text-[14px] px-6 md:px-8 py-3 md:py-4 wiggly-border hard-shadow hover-wiggle"
