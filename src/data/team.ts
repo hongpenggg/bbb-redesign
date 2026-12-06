@@ -17,6 +17,7 @@ export const leadership: TeamMember[] = [
   { name: 'Pratik Ghosh', role: 'Head of Curriculum', background: 'Ex-CS @ SP', skills: ['Python', 'AI'], image: `${assetBase}/pratik_profile.webp` },
   { name: 'Yixiang Fan', role: 'Head of Python', background: 'Ex-Computing @ HCI', skills: ['Python', 'SQL'], image: `${assetBase}/yixiang_profile.webp` },
   { name: 'Papangkorn Wangchochedkun', role: 'Head of Curriculum and AI/ML', background: 'CS @ NUS', skills: ['Python', 'AI'], image: `${assetBase}/pann_profile.webp` },
+  { name: 'Nicholas Yeo', role: 'Head of Partnerships', background: 'Ex-Computing @ VJC', skills: ['Python', 'AI'], image: `${assetBase}/nicholas_profile.webp` },
 ];
 
 export const tutors: TeamMember[] = [
@@ -24,7 +25,6 @@ export const tutors: TeamMember[] = [
   { name: 'Apicha Maneerat', role: 'Python', background: 'Maths & CS @ NUS', skills: ['Python', 'Algorithms'], image: `${assetBase}/suki_profile.webp` },
   { name: 'Neil Bhandari', role: 'Python', background: 'Ex-Computing @ VJC', skills: ['Python', 'ML'], image: `${assetBase}/neil_profile.webp` },
   { name: 'Ashton Too', role: 'Python', background: 'Ex-Computing @ VJC', skills: ['Python', 'C#'], image: `${assetBase}/ashton_profile.webp` },
-  { name: 'Nicholas Yeo', role: 'Python', background: 'Ex-Computing @ VJC', skills: ['Python', 'AI'], image: `${assetBase}/nicholas_profile.webp` },
   { name: 'Kevin Chua', role: 'Python', background: 'Ex-Computing @ VJC', skills: ['Python', 'SQL'], image: `${assetBase}/kevin_profile.webp` },
   { name: 'Chee Heng Seow', role: 'Python', background: 'Ex-Computing @ HCI', skills: ['Python', 'AI'], image: `${assetBase}/cheeheng_profile.webp` },
   { name: 'Joel Lim', role: 'Python', background: 'Ex-Cybersecurity @ NYP', skills: ['Python', 'Security'], image: `${assetBase}/joel_profile.webp` },
