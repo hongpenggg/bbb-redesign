@@ -5,9 +5,9 @@ import { Code2, Menu, X } from 'lucide-react';
 const navLinks = [
   { path: '/', label: 'Home' },
   { path: '/about', label: 'About' },
+  { path: '/pathways', label: 'Pathways' },
   { path: '/team', label: 'Team' },
   { path: '/impact', label: 'Impact' },
-  { path: '/pathways', label: 'Pathways' },
   { path: '/gallery', label: 'Gallery' },
   { path: '/blog', label: 'Blog' },
   { path: '/faq', label: 'FAQ' },
@@ -20,88 +20,44 @@ export function Navigation() {
   const location = useLocation();
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 10);
-    window.addEventListener('scroll', handleScroll);
+    const handleScroll = () => setScrolled(window.scrollY > 8);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  useEffect(() => {
-    setMobileOpen(false);
-  }, [location.pathname]);
+  useEffect(() => setMobileOpen(false), [location.pathname]);
 
   return (
-    <nav
-      className={`sticky top-0 left-0 right-0 z-50 bg-surface border-b-2 border-ink-black transition-shadow duration-300 ${
-        scrolled ? 'shadow-hard-sm' : 'shadow-none'
-      }`}
-    >
-      <div className="flex justify-between items-center px-4 sm:px-6 py-4 max-w-container mx-auto">
-        {/* Logo */}
-        <Link to="/" className="flex items-center gap-2 shrink-0 whitespace-nowrap font-display text-[18px] sm:text-headline-md font-bold text-ink-black hover-wiggle">
-          <Code2 className="w-6 h-6 text-primary" />
-          <span className="hidden sm:inline lg:hidden xl:inline">Bit by Bit Coding</span>
-          <span className="sm:hidden lg:inline xl:hidden">BbB Coding</span>
+    <nav className={`sticky top-0 z-50 bg-white/95 backdrop-blur-xl border-b border-[#e8e8ed] transition-shadow duration-300 ${scrolled ? 'shadow-sm' : ''}`}>
+      <div className="flex justify-between items-center px-5 sm:px-8 py-3 max-w-[1200px] mx-auto min-h-[56px]">
+        <Link to="/" className="flex items-center gap-2.5 shrink-0 whitespace-nowrap text-[15px] font-semibold tracking-tight text-[#1d1d1f]">
+          <span className="flex items-center justify-center w-7 h-7 rounded-lg bg-[#0066cc] text-white"><Code2 className="w-4 h-4" /></span>
+          <span>Bit by Bit Coding</span>
         </Link>
-
-        {/* Desktop Nav */}
-        <div className="hidden lg:flex items-center gap-5 xl:gap-8 mx-6 whitespace-nowrap font-label text-[14px] font-bold">
-          {navLinks.map((link) => (
-            <Link
-              key={link.path}
-              to={link.path}
-              className={`transition-colors hover:text-primary ${
-                location.pathname === link.path
-                  ? 'text-primary border-b-2 border-primary font-bold'
-                  : 'text-ink-black'
-              }`}
-            >
+        <div className="hidden lg:flex items-center gap-6 mx-6 whitespace-nowrap text-[12px] font-normal text-[#424245]">
+          {navLinks.map(link => (
+            <Link key={link.path} to={link.path} aria-current={location.pathname === link.path ? 'page' : undefined}
+              className={`transition-colors hover:text-[#0066cc] ${location.pathname === link.path ? 'text-[#0066cc]' : ''}`}>
               {link.label}
             </Link>
           ))}
         </div>
-
-        {/* Right side */}
-        <div className="flex items-center gap-3 md:gap-4">
-          <Link
-            to="/apply"
-            className="bg-primary-container text-ink-black font-label font-bold text-[13px] md:text-[14px] px-4 md:px-6 py-2 whitespace-nowrap wiggly-border hard-shadow hover-wiggle hidden sm:block"
-          >
-            Apply Now
+        <div className="flex items-center gap-4">
+          <Link to="/apply" className="hidden sm:inline-flex items-center rounded-full bg-[#0066cc] text-white text-[13px] px-5 py-2.5 font-medium transition-colors hover:bg-[#0071e3]">
+            Apply now
           </Link>
-
-          {/* Mobile menu button */}
-          <button
-            className="lg:hidden text-ink-black hover:text-primary transition-colors p-1"
-            onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label="Toggle menu"
-            aria-expanded={mobileOpen}
-          >
-            {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          <button className="lg:hidden p-2 text-[#1d1d1f]" onClick={() => setMobileOpen(!mobileOpen)} aria-label="Toggle menu" aria-expanded={mobileOpen}>
+            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
       </div>
-
-      {/* Mobile menu */}
       {mobileOpen && (
-        <div className="lg:hidden bg-surface border-t-2 border-ink-black absolute left-0 right-0 shadow-hard-sm">
-          <div className="flex flex-col px-4 sm:px-6 py-4 gap-1">
-            {navLinks.map((link) => (
-              <Link
-                key={link.path}
-                to={link.path}
-                className={`font-label text-[15px] md:text-[16px] font-bold py-3 border-b border-ink-black/10 last:border-0 ${
-                  location.pathname === link.path ? 'text-primary' : 'text-ink-black'
-                }`}
-              >
-                {link.label}
-              </Link>
+        <div className="lg:hidden absolute left-0 right-0 top-full bg-white border-t border-[#e8e8ed] shadow-lg">
+          <div className="flex flex-col px-6 py-3">
+            {navLinks.map(link => (
+              <Link key={link.path} to={link.path} className={`py-3 border-b border-[#f0f0f2] text-[15px] ${location.pathname === link.path ? 'text-[#0066cc]' : 'text-[#1d1d1f]'}`}>{link.label}</Link>
             ))}
-            <Link
-              to="/apply"
-              className="bg-primary text-on-primary font-label font-bold text-[14px] px-6 py-3 wiggly-border text-center mt-3"
-            >
-              Apply Now
-            </Link>
+            <Link to="/apply" className="mt-4 mb-2 text-center rounded-full bg-[#0066cc] text-white px-5 py-3 text-sm">Apply now</Link>
           </div>
         </div>
       )}
