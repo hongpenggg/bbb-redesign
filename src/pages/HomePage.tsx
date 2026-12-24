@@ -1,335 +1,127 @@
 import { Link } from 'react-router-dom';
 import { impactStats, impactCohort, impactSampleSize } from '../data/impactStats';
 import { CountUp } from '../components/CountUp';
-import {
-  ArrowRight,
-  Quote,
-  Sparkles,
-  BookOpen,
-  Cpu,
-  Hash,
-} from 'lucide-react';
-
+import { ArrowRight, BookOpen, Cpu, Hash, Quote } from 'lucide-react';
 
 const testimonials = [
-  {
-    quote: 'I feel more confident and less intimidated by coding.',
-    author: 'Student, March 2026 Cohort',
-  },
-  {
-    quote: 'I went from no knowledge to actually being able to code something simple.',
-    author: 'Student, April 2026 Cohort',
-  },
-  {
-    quote: 'The tutors were very friendly and helpful! They were very welcoming and clear in explaining.',
-    author: 'Student, March 2026 Cohort',
-  },
-  {
-    quote: 'It really helped build my foundation in Python and the basic concepts. The practice questions provided the means for me to apply these concepts into actual questions.',
-    author: 'Student, April 2026 Cohort',
-  },
-  {
-    quote: 'It is a great way to start learning code with zero background. The tutors are really dedicated and patient in helping us. They always ensure that everyone in the class understands what they are explaining.',
-    author: 'Student, April 2026 Cohort',
-  },
-  {
-    quote: 'Compared to self-learning, learning under the guidance of an experienced mentor with a structured roadmap helps me to stay on the right track.',
-    author: 'Student, April 2026 Cohort',
-  },
+  { quote: 'I feel more confident and less intimidated by coding.', author: 'Student, March 2026 Cohort' },
+  { quote: 'I went from no knowledge to actually being able to code something simple.', author: 'Student, April 2026 Cohort' },
+  { quote: 'The tutors were very friendly and helpful! They were very welcoming and clear in explaining.', author: 'Student, March 2026 Cohort' },
+  { quote: 'It really helped build my foundation in Python and the basic concepts.', author: 'Student, April 2026 Cohort' },
 ];
-
 const pathways = [
-  {
-    title: 'Python Core',
-    description: 'From first line of code to building real apps. A structured, multi-phase pathway.',
-    icon: BookOpen,
-    status: 'Accepting',
-    statusColor: 'bg-bit-green text-ink-black',
-    color: 'bg-primary',
-  },
-  {
-    title: 'AI & Machine Learning',
-    description: 'Explore machine learning concepts, train models, and build intelligent applications.',
-    icon: Cpu,
-    status: 'Coming Soon',
-    statusColor: 'bg-surface-container-high text-on-surface-variant',
-    color: 'bg-secondary',
-  },
-  {
-    title: 'C++ & Algorithms',
-    description: 'Master data structures, algorithms, and computational thinking.',
-    icon: Hash,
-    status: 'Coming Soon',
-    statusColor: 'bg-surface-container-high text-on-surface-variant',
-    color: 'bg-tertiary',
-  },
+  { title: 'Python Core', description: 'From your first line of code to building real applications.', icon: BookOpen, status: 'Accepting applications', tone: 'light' },
+  { title: 'AI & Machine Learning', description: 'Explore machine learning, train models and build intelligent applications.', icon: Cpu, status: 'Coming soon', tone: 'dark' },
+  { title: 'C++ & Algorithms', description: 'Build strong foundations in algorithms and computational thinking.', icon: Hash, status: 'Coming soon', tone: 'light' },
 ];
-
-const partnerLogos = [
-  'BAGUS Together', '*SCAPE', 'SGPO', 'Educado SDC', 'VJC',
-  'Stick\'Em', 'CSM Academy', 'Soristic', 'WeWork', 'Dibs',
-  'Club Rainbow', 'NVPC', 'Temasek Foundation', 'Tote Board',
-];
-
 const assetBase = '/assets';
 
 export function HomePage() {
   return (
-    <div className="flex flex-col">
-      {/* Hero Section */}
-      <section className="relative grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center px-4 sm:px-6 py-12 md:py-16 lg:py-24 max-w-container mx-auto">
-        {/* Floating blob decoration */}
-        <div className="absolute top-32 right-10 w-48 h-48 md:w-64 md:h-64 bg-bit-green/20 organic-blob-1 animate-float pointer-events-none hidden lg:block" />
-
-        <div className="lg:col-span-5 lg:col-start-2 flex flex-col gap-5 md:gap-6 z-10">
-          <h1 className="font-display text-[28px] sm:text-[36px] md:text-[44px] lg:text-[48px] leading-tight text-ink-black">
-            Opening the doors of coding education for{' '}
-            <span className="drawn-underline text-primary">every youth</span>.
-            <span className="block mt-2 text-primary">#BitbyBit</span>
+    <div className="flex flex-col overflow-hidden">
+      <section className="bg-[#f5f5f7]">
+        <div className="max-w-[1200px] mx-auto px-5 sm:px-8 pt-16 md:pt-24 pb-0 text-center">
+          <p className="text-[13px] font-semibold tracking-wide text-[#0066cc] mb-4">BIT BY BIT CODING · SINGAPORE</p>
+          <h1 className="font-display text-[42px] sm:text-[56px] md:text-[68px] leading-[1.04] max-w-[900px] mx-auto text-[#1d1d1f]">
+            A future built <span className="text-[#0066cc]">bit by bit.</span>
           </h1>
-          <p className="text-on-surface-variant text-[16px] md:text-[18px] leading-relaxed">
-            Free, structured, multi-year coding pathways for youths aged 13–22. We believe learning to code is a right, not a privilege.
+          <p className="text-[18px] sm:text-[21px] leading-relaxed text-[#6e6e73] max-w-[680px] mx-auto mt-6">
+            Opening the doors of coding education for every youth. Free, structured, multi-year coding pathways for ages 13–22.
           </p>
-          <div className="mt-1 md:mt-2 flex flex-wrap gap-3 md:gap-4">
-            <span className="bg-bit-green text-ink-black font-label font-bold px-3 md:px-4 py-1.5 md:py-2 organic-blob-1 border-2 border-ink-black transform -rotate-2 text-[12px] md:text-[14px]">
-              Free Forever
-            </span>
-            <span className="bg-primary-fixed text-primary font-label font-bold px-3 md:px-4 py-1.5 md:py-2 organic-blob-2 border-2 border-ink-black transform rotate-2 text-[12px] md:text-[14px]">
-              100% Volunteer Run
-            </span>
-            <span className="bg-surface-container text-on-surface font-label font-bold px-3 md:px-4 py-1.5 md:py-2 organic-blob-1 border-2 border-ink-black transform -rotate-1 text-[12px] md:text-[14px]">
-              Based in SG 🇸🇬
-            </span>
+          <div className="flex items-center justify-center gap-3 mt-8 flex-wrap">
+            <Link to="/pathways" className="inline-flex items-center gap-2 rounded-full bg-[#0066cc] text-white px-6 py-3 text-[15px] hover:bg-[#0071e3] transition-colors">Explore pathways <ArrowRight className="w-4 h-4" /></Link>
+            <Link to="/about" className="inline-flex items-center gap-2 rounded-full text-[#0066cc] bg-white px-6 py-3 text-[15px] hover:bg-[#f0f0f2] transition-colors">Our story</Link>
           </div>
-          <div className="flex flex-wrap gap-3 md:gap-4 mt-2 md:mt-4">
-            <Link
-              to="/apply"
-              className="bg-primary text-on-primary font-label font-bold text-[13px] md:text-[14px] px-6 md:px-8 py-3 md:py-4 wiggly-border hard-shadow hover-wiggle flex items-center gap-2"
-            >
-              Apply Now
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-            <Link
-              to="/pathways"
-              className="bg-surface border-2 border-ink-black text-ink-black font-label font-bold text-[13px] md:text-[14px] px-6 md:px-8 py-3 md:py-4 wiggly-border hard-shadow hover-wiggle flex items-center gap-2"
-            >
-              Explore Pathways
-            </Link>
-          </div>
-        </div>
-
-        <div className="lg:col-span-5 relative">
-          <div className="absolute -top-4 -left-4 md:-top-6 md:-left-6 text-primary animate-float">
-            <svg fill="none" height="32" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" viewBox="0 0 24 24" width="32" className="md:w-10 md:h-10">
-              <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
-            </svg>
-          </div>
-          <div className="absolute -bottom-3 -right-3 md:-bottom-4 md:-right-4 text-tertiary-container z-20">
-            <svg fill="none" height="40" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" viewBox="0 0 24 24" width="40" className="md:w-12 md:h-12">
-              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-            </svg>
-          </div>
-          <div className="relative bg-surface p-2 md:p-3 wiggly-border hard-shadow transform rotate-1 transition-transform duration-500 hover:rotate-0">
-            <img
-              alt="Bit by Bit Coding session"
-              className="w-full h-auto object-cover wiggly-border-thin"
-              src={`${assetBase}/bootcamp_photo.webp`}
-            />
+          <div className="mt-14 md:mt-20 max-w-[1000px] mx-auto">
+            <img src={`${assetBase}/bootcamp_photo.webp`} alt="Students and volunteer tutors learning together at a Bit by Bit Coding session" className="w-full max-h-[520px] object-cover object-center rounded-t-[22px] shadow-[0_8px_36px_rgba(0,0,0,.13)]" />
           </div>
         </div>
       </section>
 
-      {/* Stats Section */}
-      <section className="bg-surface-container border-y-2 border-ink-black py-12 md:py-16">
-        <div className="max-w-container mx-auto px-4 sm:px-6">
-          <div className="text-center mb-8 md:mb-12">
-            <h2 className="font-display text-[24px] md:text-headline-lg text-ink-black">
-              {impactCohort} Cohort Impact
-            </h2>
-            <p className="text-on-surface-variant text-[13px] md:text-[14px] mt-2">n={impactSampleSize} students surveyed</p>
+      <section className="bg-white py-16 md:py-24">
+        <div className="max-w-[1100px] mx-auto px-5 sm:px-8 text-center">
+          <p className="text-[#0066cc] text-[13px] font-semibold tracking-wide mb-3">OUR PURPOSE</p>
+          <h2 className="font-display text-[34px] sm:text-[44px] md:text-[52px] leading-[1.08] max-w-[850px] mx-auto">Talent is everywhere. Opportunity should be, too.</h2>
+          <p className="text-[#6e6e73] text-[17px] sm:text-[19px] leading-relaxed max-w-[760px] mx-auto mt-6">We believe learning to code is a right, not a privilege. Our volunteer tutors make high-quality, long-term coding education accessible to young people, one concept and one breakthrough at a time.</p>
+          <div className="grid sm:grid-cols-3 gap-8 mt-12 text-left">
+            <div><p className="text-[26px] font-semibold tracking-tight">Free, always.</p><p className="text-[#6e6e73] mt-2">No course fees. No hidden costs. Just the space and support to learn.</p></div>
+            <div><p className="text-[26px] font-semibold tracking-tight">Built by volunteers.</p><p className="text-[#6e6e73] mt-2">A community of tutors who give their time to make a difference.</p></div>
+            <div><p className="text-[26px] font-semibold tracking-tight">Rooted in Singapore.</p><p className="text-[#6e6e73] mt-2">Local support for young people finding their place in technology.</p></div>
           </div>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+        </div>
+      </section>
+
+      <section className="bg-[#272729] text-white py-16 md:py-24">
+        <div className="max-w-[1100px] mx-auto px-5 sm:px-8">
+          <div className="text-center mb-12">
+            <p className="text-[#8fc5ff] text-[13px] font-semibold tracking-wide mb-3">MEASURED IMPACT</p>
+            <h2 className="font-display text-[34px] sm:text-[44px]">Small steps. Meaningful change.</h2>
+            <p className="text-[#b7b7bd] text-[14px] mt-3">{impactCohort} cohort · {impactSampleSize} students surveyed</p>
+          </div>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
             {impactStats.map((stat, i) => (
-              <div
-                key={i}
-                className={`bg-surface p-4 md:p-6 wiggly-border hard-shadow text-center hover-wiggle transform ${
-                  i % 2 === 0 ? '-rotate-1' : 'rotate-1'
-                }`}
-              >
-                <stat.icon className="w-7 h-7 md:w-8 md:h-8 text-primary mx-auto mb-2 md:mb-3" />
-                <CountUp value={stat.value} suffix={stat.suffix} className="block font-display text-[28px] sm:text-[32px] md:text-[36px] font-bold text-ink-black mb-1" />
-                <div className="text-on-surface-variant text-[12px] md:text-[13px] font-label">{stat.label}</div>
+              <div key={i} className="text-center">
+                <stat.icon className="w-7 h-7 text-[#8fc5ff] mx-auto mb-4" />
+                <CountUp value={stat.value} suffix={stat.suffix} className="block text-[42px] sm:text-[52px] font-semibold tracking-tight mb-2" />
+                <p className="text-[#c7c7cc] text-[14px] leading-snug">{stat.label}</p>
               </div>
             ))}
           </div>
+          <div className="text-center mt-12"><Link to="/impact" className="text-[#8fc5ff] inline-flex gap-2 items-center hover:underline">Explore our impact <ArrowRight className="w-4 h-4" /></Link></div>
         </div>
       </section>
 
-      {/* Mission Section */}
-      <section className="py-14 md:py-20 relative">
-        <div className="max-w-container mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
-          <div className="flex flex-col gap-4 md:gap-6">
-            <h2 className="font-display text-[24px] md:text-headline-lg text-ink-black">
-              Our Mission
-            </h2>
-            <div className="w-16 h-2 bg-bit-green rounded-full organic-blob-1" />
-            <p className="text-on-surface-variant text-[16px] md:text-[18px] leading-relaxed">
-              We founded this space because the traditional tech landscape often felt cold, rigid, and exclusive.
-              We wanted to create a learning environment that felt more like a community art studio than a sterile lecture hall.
-            </p>
-            <p className="text-on-surface-variant text-[16px] md:text-[18px] leading-relaxed">
-              Every complex algorithm, every grand architecture, starts as a simple thought. By breaking things down
-              into &apos;bits&apos; — manageable, relatable, and tangible concepts — we empower learners to build their own solutions.
-            </p>
-            <p className="font-display text-[18px] md:text-headline-md text-primary italic border-l-4 border-bit-green pl-4 mt-2 md:mt-4">
-              &ldquo;We teach you the grammar, so you can write the poetry.&rdquo;
-            </p>
+      <section className="bg-[#f5f5f7] py-16 md:py-24">
+        <div className="max-w-[1150px] mx-auto px-5 sm:px-8">
+          <div className="text-center mb-12">
+            <p className="text-[#0066cc] text-[13px] font-semibold tracking-wide mb-3">FIND YOUR STARTING POINT</p>
+            <h2 className="font-display text-[36px] sm:text-[48px]">There is a path for every curious mind.</h2>
+            <p className="text-[#6e6e73] mt-4 max-w-[650px] mx-auto">Learn with a structured roadmap, supportive tutors and a community that grows together.</p>
           </div>
-          <div className="relative">
-            <div className="bg-surface p-3 md:p-4 wiggly-border hard-shadow transform -rotate-2 hover:rotate-0 transition-transform duration-500">
-              <img
-                alt="Students learning to code"
-                className="w-full h-auto object-cover wiggly-border-thin"
-                src={`${assetBase}/wework_class_brianteaching_term1.webp`}
-              />
-            </div>
-            <div className="absolute -top-4 -right-4 w-16 h-16 md:w-20 md:h-20 bg-bit-green organic-blob-2 -z-10" />
+          <div className="grid md:grid-cols-3 gap-5">
+            {pathways.map((p, i) => <article key={p.title} className={`p-7 md:p-8 rounded-[18px] min-h-[280px] flex flex-col ${i === 1 ? 'bg-[#272729] text-white' : 'bg-white text-[#1d1d1f]'}`}>
+              <p.icon className={`w-8 h-8 mb-8 ${i === 1 ? 'text-[#8fc5ff]' : 'text-[#0066cc]'}`} />
+              <p className={`text-[12px] font-medium mb-2 ${i === 1 ? 'text-[#b7d9ff]' : 'text-[#0066cc]'}`}>{p.status}</p>
+              <h3 className="text-[24px] font-semibold tracking-tight">{p.title}</h3>
+              <p className={`mt-3 text-[15px] leading-relaxed ${i === 1 ? 'text-[#c7c7cc]' : 'text-[#6e6e73]'}`}>{p.description}</p>
+            </article>)}
           </div>
+          <div className="text-center mt-10"><Link to="/pathways" className="text-[#0066cc] inline-flex items-center gap-2">See all learning pathways <ArrowRight className="w-4 h-4" /></Link></div>
         </div>
       </section>
 
-      {/* Testimonials Section */}
-      <section className="py-14 md:py-20 bg-surface-container-low border-y-2 border-ink-black/10">
-        <div className="max-w-container mx-auto px-4 sm:px-6">
-          <div className="text-center mb-8 md:mb-12">
-            <h2 className="font-display text-[24px] md:text-headline-lg text-ink-black relative inline-block">
-              What Students Say
-              <span className="absolute -bottom-2 left-0 right-0 h-1 bg-bit-green wiggly-border-thin" />
-            </h2>
+      <section className="bg-white py-16 md:py-24">
+        <div className="max-w-[1100px] mx-auto px-5 sm:px-8">
+          <div className="text-center mb-12"><p className="text-[#0066cc] text-[13px] font-semibold tracking-wide mb-3">IN THEIR WORDS</p><h2 className="font-display text-[36px] sm:text-[48px]">The best part is seeing it click.</h2></div>
+          <div className="grid md:grid-cols-2 gap-x-12 gap-y-10">
+            {testimonials.map((t, i) => <blockquote key={i} className="border-t border-[#e0e0e0] pt-6">
+              <Quote className="w-5 h-5 text-[#0066cc] mb-4" />
+              <p className="text-[19px] leading-relaxed tracking-tight">“{t.quote}”</p>
+              <cite className="not-italic block text-[13px] text-[#6e6e73] mt-4">{t.author}</cite>
+            </blockquote>)}
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
-            {testimonials.map((t, i) => (
-              <div
-                key={i}
-                className={`bg-surface p-6 md:p-8 wiggly-border hard-shadow hover-wiggle transform ${
-                  i % 2 === 0 ? 'rotate-1' : '-rotate-1'
-                }`}
-              >
-                <Quote className="w-7 h-7 md:w-8 md:h-8 text-primary/30 mb-4" />
-                <p className="text-on-surface text-[14px] md:text-[16px] leading-relaxed italic mb-4">
-                  &ldquo;{t.quote}&rdquo;
-                </p>
-                <p className="text-on-surface-variant text-[12px] md:text-[13px] font-label font-bold">— {t.author}</p>
-              </div>
-            ))}
-          </div>
-          <div className="text-center mt-10 md:mt-12">
-            <Link
-              to="/impact#stories"
-              className="inline-flex items-center gap-2 bg-primary text-on-primary font-label font-bold text-[13px] md:text-[14px] px-6 py-3 wiggly-border hard-shadow hover-wiggle"
-            >
-              Read stories from our students &amp; partners
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
+          <div className="text-center mt-12"><Link to="/impact#stories" className="text-[#0066cc] inline-flex gap-2 items-center">More community stories <ArrowRight className="w-4 h-4" /></Link></div>
         </div>
       </section>
 
-      {/* Pathways Preview */}
-      <section className="py-14 md:py-20">
-        <div className="max-w-container mx-auto px-4 sm:px-6">
-          <div className="text-center mb-8 md:mb-12">
-            <h2 className="font-display text-[24px] md:text-headline-lg text-ink-black">
-              Learning Pathways
-            </h2>
-            <p className="text-on-surface-variant text-[14px] md:text-[16px] mt-3 max-w-2xl mx-auto">
-              Structured pathways from Python basics to advanced AI/ML. A clear roadmap for every young coder.
-            </p>
+      <section className="bg-[#f5f5f7] py-16 md:py-20">
+        <div className="max-w-[1100px] mx-auto px-5 sm:px-8 text-center">
+          <p className="text-[#0066cc] text-[13px] font-semibold tracking-wide mb-3">OUR COMMUNITY</p>
+          <h2 className="font-display text-[36px] sm:text-[46px]">Made possible, together.</h2>
+          <p className="text-[#6e6e73] max-w-[650px] mx-auto mt-4">We are grateful to the organisations and partners who believe every young person deserves the chance to learn.</p>
+          <div className="flex flex-wrap justify-center gap-x-8 gap-y-5 mt-10 text-[14px] font-medium text-[#424245]">
+            {['BAGUS Together', '*SCAPE', 'SGPO', 'Educado SDC', 'VJC', "Stick’Em", 'CSM Academy', 'Soristic', 'WeWork', 'Dibs', 'Club Rainbow', 'NVPC', 'Temasek Foundation', 'Tote Board'].map(name => <span key={name}>{name}</span>)}
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
-            {pathways.map((p, i) => (
-              <div
-                key={i}
-                className={`bg-surface p-6 md:p-8 wiggly-border hard-shadow hover-wiggle transform ${
-                  i === 0 ? '-rotate-1' : i === 2 ? 'rotate-1' : ''
-                }`}
-              >
-                <div className={`w-10 h-10 md:w-12 md:h-12 ${p.color} wiggly-border-thin flex items-center justify-center mb-4`}>
-                  <p.icon className="w-5 h-5 md:w-6 md:h-6 text-on-primary" />
-                </div>
-                <h3 className="font-display text-headline-md text-ink-black mb-2">{p.title}</h3>
-                <span className={`inline-block text-[11px] md:text-[12px] font-label font-bold px-3 py-1 wiggly-border-thin mb-4 ${p.statusColor}`}>
-                  {p.status}
-                </span>
-                <p className="text-on-surface-variant text-[13px] md:text-[14px] leading-relaxed">{p.description}</p>
-              </div>
-            ))}
-          </div>
-          <div className="text-center mt-8 md:mt-10">
-            <Link
-              to="/pathways"
-              className="inline-flex items-center gap-2 text-primary font-label font-bold hover:underline text-[13px] md:text-[14px]"
-            >
-              View all pathways <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
+          <Link to="/partners" className="inline-flex items-center gap-2 text-[#0066cc] mt-8">Meet our partners <ArrowRight className="w-4 h-4" /></Link>
         </div>
       </section>
 
-      {/* Partners Wall */}
-      <section className="py-12 md:py-16 bg-surface-container-low border-y-2 border-ink-black/10">
-        <div className="max-w-container mx-auto px-4 sm:px-6">
-          <div className="text-center mb-8 md:mb-10">
-            <h2 className="font-display text-[24px] md:text-headline-lg text-ink-black">Our Partners</h2>
-            <p className="text-on-surface-variant text-[13px] md:text-[14px] mt-2">
-              Organizations that share our mission of accessible coding education.
-            </p>
-          </div>
-          <div className="flex flex-wrap justify-center gap-3 md:gap-4">
-            {partnerLogos.map((name, i) => (
-              <div
-                key={i}
-                className="bg-surface px-4 md:px-6 py-2.5 md:py-3 wiggly-border-thin hard-shadow-sm text-ink-black font-label font-bold text-[12px] md:text-[13px] hover-wiggle"
-              >
-                {name}
-              </div>
-            ))}
-          </div>
-          <div className="text-center mt-6 md:mt-8">
-            <Link
-              to="/partners"
-              className="inline-flex items-center gap-2 text-primary font-label font-bold hover:underline text-[13px] md:text-[14px]"
-            >
-              View all partners <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="py-14 md:py-20">
-        <div className="max-w-container mx-auto px-4 sm:px-6">
-          <div className="bg-primary-fixed-dim rounded-[2rem] md:rounded-[3rem] p-8 md:p-12 lg:p-20 text-center relative overflow-hidden wiggly-border-thin shadow-hard-lg">
-            <div className="absolute -top-8 -left-8 md:-top-12 md:-left-12 w-24 h-24 md:w-32 md:h-32 bg-bit-green organic-blob-1 opacity-50" />
-            <div className="absolute -bottom-10 -right-10 md:-bottom-16 md:-right-16 w-36 h-36 md:w-48 md:h-48 bg-primary-container organic-blob-2 opacity-30" />
-            <div className="relative z-10 flex flex-col items-center gap-4 md:gap-6 max-w-2xl mx-auto">
-              <Sparkles className="w-8 h-8 md:w-10 md:h-10 text-primary animate-float" />
-              <h2 className="font-display text-[28px] sm:text-[36px] md:text-[44px] lg:text-[48px] text-ink-black">
-                Ready to build your first bit?
-              </h2>
-              <p className="text-on-surface-variant text-[16px] md:text-[18px] leading-relaxed">
-                Join our welcoming community of curious minds and start your journey today.
-                No prior experience required — just a willingness to learn.
-              </p>
-              <Link
-                to="/apply"
-                className="bg-ink-black text-surface-bright font-label font-bold text-[13px] md:text-[14px] px-6 md:px-8 py-3 md:py-4 wiggly-border hard-shadow-primary hover-wiggle flex items-center gap-2"
-              >
-                Join the Community
-                <ArrowRight className="w-4 h-4 text-bit-green" />
-              </Link>
-            </div>
-          </div>
+      <section className="bg-[#272729] text-white py-20 md:py-28 text-center">
+        <div className="max-w-[760px] mx-auto px-5 sm:px-8">
+          <p className="text-[#8fc5ff] text-[13px] font-semibold tracking-wide mb-4">YOUR NEXT CHAPTER STARTS HERE</p>
+          <h2 className="font-display text-[40px] sm:text-[54px] md:text-[60px] leading-[1.04]">Curiosity is all you need to begin.</h2>
+          <p className="text-[#c7c7cc] text-[17px] sm:text-[19px] mt-6">No prior experience required. Bring your questions, your ideas and a willingness to try.</p>
+          <Link to="/apply" className="inline-flex items-center gap-2 rounded-full bg-[#2997ff] text-white px-7 py-3.5 mt-8 hover:bg-[#53aaff] transition-colors">Join the community <ArrowRight className="w-4 h-4" /></Link>
         </div>
       </section>
     </div>
